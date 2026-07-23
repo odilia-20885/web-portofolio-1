@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="id"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Odil | Portofolio Manager Profesional</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Inter:wght@400;500;600&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Plus+Jakarta+Sans:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "outline-variant": "#c5c5d3",
+                    "surface-tint": "#4059aa",
+                    "on-tertiary-fixed-variant": "#773205",
+                    "secondary": "#0058be",
+                    "tertiary-fixed": "#ffdbcb",
+                    "on-error-container": "#93000a",
+                    "on-error": "#ffffff",
+                    "on-secondary-fixed": "#001a42",
+                    "surface-container": "#e9edff",
+                    "error": "#ba1a1a",
+                    "error-container": "#ffdad6",
+                    "primary-fixed-dim": "#b6c4ff",
+                    "on-background": "#141b2b",
+                    "on-surface-variant": "#444651",
+                    "surface-variant": "#dce2f7",
+                    "on-tertiary-fixed": "#341100",
+                    "surface-bright": "#f9f9ff",
+                    "on-secondary-fixed-variant": "#004395",
+                    "surface-container-highest": "#dce2f7",
+                    "tertiary-container": "#6e2c00",
+                    "primary": "#00236f",
+                    "on-primary-container": "#90a8ff",
+                    "secondary-fixed": "#d8e2ff",
+                    "on-secondary-container": "#fefcff",
+                    "on-tertiary-container": "#f39461",
+                    "surface-container-low": "#f1f3ff",
+                    "outline": "#757682",
+                    "tertiary": "#4b1c00",
+                    "secondary-container": "#2170e4",
+                    "on-primary-fixed": "#00164e",
+                    "inverse-primary": "#b6c4ff",
+                    "on-surface": "#141b2b",
+                    "on-primary-fixed-variant": "#264191",
+                    "surface-dim": "#d3daef",
+                    "tertiary-fixed-dim": "#ffb691",
+                    "background": "#f9f9ff",
+                    "primary-container": "#1e3a8a",
+                    "on-tertiary": "#ffffff",
+                    "surface-container-high": "#e1e8fd",
+                    "inverse-surface": "#293040",
+                    "inverse-on-surface": "#edf0ff",
+                    "on-secondary": "#ffffff",
+                    "surface": "#f9f9ff",
+                    "surface-container-lowest": "#ffffff",
+                    "secondary-fixed-dim": "#adc6ff",
+                    "primary-fixed": "#dce1ff",
+                    "on-primary": "#ffffff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "gutter": "24px",
+                    "section-padding-mobile": "64px",
+                    "container-max": "1200px",
+                    "section-padding-desktop": "120px",
+                    "base": "8px"
+            },
+            "fontFamily": {
+                    "headline-sm": ["Plus Jakarta Sans"],
+                    "display-lg": ["Plus Jakarta Sans"],
+                    "headline-md": ["Plus Jakarta Sans"],
+                    "label-md": ["Inter"],
+                    "display-lg-mobile": ["Plus Jakarta Sans"],
+                    "body-md": ["Inter"],
+                    "label-sm": ["Inter"],
+                    "body-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-sm": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "display-lg": ["48px", {"lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["30px", {"lineHeight": "38px", "fontWeight": "600"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "display-lg-mobile": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-sm": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-fixed selection:text-on-primary-fixed">
+<nav class="fixed top-0 w-full z-50 bg-surface/80 backdrop-blur-md border-b border-outline-variant/30">
+<div class="flex justify-between items-center max-w-container-max mx-auto px-gutter h-16">
+<a class="flex items-center gap-3" href="#">
+<img alt="Odil Logo" class="w-8 h-8 rounded-full" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqwUvWYuf6i7d34p9BDri4P8ezN4dBRGUYygJxsRX0aRxDGVrNjuZ_JvkqVtwZnHIEjT179KDr5mqmuKe5HFJp9Y9PGW9QhMDHt3JvtlkQd2p3Fihj6AtiEsrsaLQg9nMeMiP7qyeZe81C1Aeicpamt42eGkK-wrKSjUdv4rMfUrU2aJfyPBxmy2Yp5NQA-5R9bXPzPI3q2eoEGbwoyKsN80QLTml1XEewqbTfQD6pA14cdxQi9qL6DRFBoaYjyuo9B9hYnV8hujo6"/>
+<span class="font-headline-sm text-headline-sm font-bold tracking-tight text-primary">ODIL</span>
+</a>
+<div class="hidden md:flex gap-8 items-center font-label-md text-label-md">
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#about">About</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#skills">Skills</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#experience">Experience</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#portfolio">Portfolio</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors" href="#contact">Contact</a>
+<a class="px-5 py-2.5 bg-primary text-on-primary rounded-lg font-bold shadow-sm hover:translate-y-[-2px] transition-all duration-300" href="#">Download CV</a>
+</div>
+<button class="md:hidden text-primary">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</nav>
+<main>
+<section class="relative min-h-screen flex items-center pt-16 overflow-hidden" id="hero">
+<div class="absolute inset-0 z-0">
+<div class="absolute inset-0 bg-gradient-to-r from-background via-background/80 to-transparent z-10"></div>
+<div class="w-full h-full bg-cover bg-center" data-alt="A sophisticated abstract architectural visualization featuring clean white geometric planes and sharp blue glass elements. The composition is professional and expansive, with soft daylight casting long, elegant shadows across the surfaces, creating a high-end corporate atmosphere. Minimalist and spacious layout." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuB1k-Tf6cpHBWNltJmADvnwAbGJqVlbCGx88oncHDSxoJ15fzRH6apa5CWKvji_FMMsB76B35CZUsCpCWLRTGb6K8T6CDRVbA3liPV1R4hRyyKtrAaZdqijt-OM9D34_1TQJFWBlhqb0osRh6mCl_So4_cyIQgwR82Q-xohN-UdAWt6RilndNyXrbnUGEFcetn1Xm_q7ZYW_4Hal8AvjnOKW78TIhPH1307B6EJq70KALg9hvkDApq-zYINbfDyLr46V5fkcFNW5PI5')"></div>
+</div>
+<div class="relative z-20 max-w-container-max mx-auto px-gutter w-full">
+<div class="max-w-2xl">
+<span class="inline-block px-4 py-1.5 bg-surface-container text-primary font-bold rounded-full text-label-sm mb-6 tracking-wider uppercase">Professional Portfolio</span>
+<h1 class="font-display-lg text-display-lg-mobile md:text-display-lg text-primary mb-4 leading-tight">Odil</h1>
+<h2 class="font-headline-md text-headline-md text-secondary mb-6">Manager Strategis & Pemimpin Tim</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-10 leading-relaxed">
+                        Saya adalah seorang Manager yang memiliki kemampuan dalam mengelola tim, merancang strategi, serta memastikan setiap proyek berjalan secara efektif dan efisien. Fokus pada hasil berkelanjutan dan pengembangan potensi SDM.
+                    </p>
+<div class="flex flex-wrap gap-4">
+<a class="px-8 py-4 bg-primary text-on-primary rounded-lg font-bold shadow-lg hover:translate-y-[-4px] active:translate-y-0 transition-all duration-300" href="#portfolio">
+                            Lihat Portofolio
+                        </a>
+<a class="px-8 py-4 border-2 border-primary text-primary rounded-lg font-bold hover:bg-primary/5 transition-all duration-300" href="#contact">
+                            Hubungi Saya
+                        </a>
+</div>
+</div>
+</div>
+<div class="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+<span class="material-symbols-outlined text-primary text-3xl">expand_more</span>
+</div>
+</section>
+<section class="py-section-padding-mobile md:py-section-padding-desktop bg-surface-container-lowest" id="about">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="grid md:grid-cols-2 gap-16 items-center">
+<div class="reveal">
+<div class="relative group">
+<div class="absolute -inset-4 bg-secondary-container/20 rounded-2xl -rotate-3 transition-transform group-hover:rotate-0 duration-500"></div>
+<img class="relative z-10 w-full rounded-2xl shadow-xl" data-alt="A professional headshot of a confident manager in a modern business environment. The lighting is soft and flattering, emphasizing a trustworthy and approachable leadership presence. The background is a blurred high-end office interior with clean lines and a palette of navy and white. Professional corporate portrait photography style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCatvztk4Nwv67g1lugyAxBXUOP3USV6HpkJbCmLRDPCWyBVf7b6pDBqMdCY7K1x8-jZ5BYzuoPpfXC0ZO8X1j1iHoON9sF8WX2LpVQ2TcAqG-4Ix_2YeDll8RPsq77LLcVOE46IdSvA5bzz09gxjIdaClveFq-IoFdT_q-jEmjZrLUox6MTqGClJURXUAR1U6DUhvWDLF3JHyHOz5_dAMlclmzUE01VYWKKNyHhzrcLmdXfmDXQM4pPmnCbxdwiaBIOUw4mQuxVL1T"/>
+</div>
+</div>
+<div class="reveal">
+<h2 class="font-headline-md text-headline-md text-primary mb-8 relative inline-block">
+                            Tentang Saya
+                            <span class="absolute bottom-[-8px] left-0 w-12 h-1 bg-secondary"></span>
+</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-6 leading-relaxed">
+                            Kepemimpinan bagi saya bukan sekadar tentang memberikan perintah, melainkan tentang membangun ekosistem di mana kolaborasi dan inovasi dapat tumbuh secara organik. Melalui komunikasi yang terbuka dan strategis, saya memastikan setiap visi diterjemahkan menjadi tindakan yang presisi.
+                        </p>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 leading-relaxed">
+                            Dengan pengalaman bertahun-tahun dalam manajemen operasional, saya memiliki rekam jejak dalam mengoptimalkan proses bisnis dan memimpin tim lintas fungsi untuk mencapai target korporasi yang ambisius.
+                        </p>
+<div class="grid grid-cols-2 gap-6">
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary">10+</h4>
+<p class="text-label-md text-on-surface-variant">Tahun Pengalaman</p>
+</div>
+<div>
+<h4 class="font-headline-sm text-headline-sm text-primary">50+</h4>
+<p class="text-label-md text-on-surface-variant">Proyek Selesai</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-section-padding-mobile md:py-section-padding-desktop bg-surface" id="skills">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-16 reveal">
+<h2 class="font-headline-md text-headline-md text-primary mb-4">Keahlian Strategis</h2>
+<p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto">Kombinasi antara kompetensi teknis manajerial dan soft skills untuk efektivitas kepemimpinan.</p>
+</div>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 reveal">
+<div class="p-8 bg-surface-container-lowest border border-outline-variant/30 rounded-xl hover:shadow-lg hover:-translate-y-2 transition-all duration-300">
+<div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">groups</span>
+</div>
+<h3 class="font-headline-sm text-[20px] text-primary mb-3">Leadership</h3>
+<p class="text-body-md text-on-surface-variant">Kemampuan memimpin dengan visi dan integritas tinggi.</p>
+</div>
+<div class="p-8 bg-surface-container-lowest border border-outline-variant/30 rounded-xl hover:shadow-lg hover:-translate-y-2 transition-all duration-300">
+<div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">assignment</span>
+</div>
+<h3 class="font-headline-sm text-[20px] text-primary mb-3">Project Management</h3>
+<p class="text-body-md text-on-surface-variant">Pengelolaan siklus proyek dari inisiasi hingga evaluasi.</p>
+</div>
+<div class="p-8 bg-surface-container-lowest border border-outline-variant/30 rounded-xl hover:shadow-lg hover:-translate-y-2 transition-all duration-300">
+<div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">psychology</span>
+</div>
+<h3 class="font-headline-sm text-[20px] text-primary mb-3">Strategic Planning</h3>
+<p class="text-body-md text-on-surface-variant">Merancang langkah taktis untuk mencapai tujuan jangka panjang.</p>
+</div>
+<div class="p-8 bg-surface-container-lowest border border-outline-variant/30 rounded-xl hover:shadow-lg hover:-translate-y-2 transition-all duration-300">
+<div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">chat</span>
+</div>
+<h3 class="font-headline-sm text-[20px] text-primary mb-3">Communication</h3>
+<p class="text-body-md text-on-surface-variant">Artikulasi ide yang jelas dan persuasi profesional.</p>
+</div>
+<div class="p-8 bg-surface-container-lowest border border-outline-variant/30 rounded-xl hover:shadow-lg hover:-translate-y-2 transition-all duration-300">
+<div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">build</span>
+</div>
+<h3 class="font-headline-sm text-[20px] text-primary mb-3">Problem Solving</h3>
+<p class="text-body-md text-on-surface-variant">Solusi kreatif dan analitis untuk tantangan bisnis.</p>
+</div>
+<div class="p-8 bg-surface-container-lowest border border-outline-variant/30 rounded-xl hover:shadow-lg hover:-translate-y-2 transition-all duration-300">
+<div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">gavel</span>
+</div>
+<h3 class="font-headline-sm text-[20px] text-primary mb-3">Decision Making</h3>
+<p class="text-body-md text-on-surface-variant">Pengambilan keputusan cepat berbasis data dan logika.</p>
+</div>
+<div class="p-8 bg-surface-container-lowest border border-outline-variant/30 rounded-xl hover:shadow-lg hover:-translate-y-2 transition-all duration-300">
+<div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">engineering</span>
+</div>
+<h3 class="font-headline-sm text-[20px] text-primary mb-3">Team Management</h3>
+<p class="text-body-md text-on-surface-variant">Mentoring dan pengembangan kapabilitas anggota tim.</p>
+</div>
+<div class="p-8 bg-surface-container-lowest border border-outline-variant/30 rounded-xl hover:shadow-lg hover:-translate-y-2 transition-all duration-300">
+<div class="w-12 h-12 bg-primary/10 text-primary rounded-lg flex items-center justify-center mb-6">
+<span class="material-symbols-outlined">laptop_mac</span>
+</div>
+<h3 class="font-headline-sm text-[20px] text-primary mb-3">Microsoft Office</h3>
+<p class="text-body-md text-on-surface-variant">Kemahiran tinggi dalam Excel, PPT, dan Word operasional.</p>
+</div>
+</div>
+</div>
+</section>
+<section class="py-section-padding-mobile md:py-section-padding-desktop bg-surface-container-low" id="experience">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-16 reveal">
+<h2 class="font-headline-md text-headline-md text-primary mb-4">Pengalaman Kerja</h2>
+<p class="text-body-lg text-on-surface-variant">Rekam jejak profesional dalam memajukan organisasi.</p>
+</div>
+<div class="relative max-w-4xl mx-auto reveal">
+<div class="absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-outline-variant/50 -translate-x-1/2"></div>
+<div class="relative mb-12 flex flex-col md:flex-row items-center">
+<div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0">
+<h3 class="font-headline-sm text-primary">Senior Operations Manager</h3>
+<span class="text-label-md text-secondary font-bold">2020 - Sekarang</span>
+</div>
+<div class="absolute left-0 md:left-1/2 w-4 h-4 bg-primary border-4 border-background rounded-full -translate-x-1/2 z-10"></div>
+<div class="md:w-1/2 md:pl-12 pl-10">
+<p class="text-body-md text-on-surface-variant">Mengelola operasional harian, merancang strategi ekspansi tahunan, dan memastikan semua target departemen tercapai 110% dari baseline.</p>
+</div>
+</div>
+<div class="relative mb-12 flex flex-col md:flex-row items-center">
+<div class="md:w-1/2 md:pr-12 order-2 md:order-1 pl-10 md:pl-0">
+<p class="text-body-md text-on-surface-variant text-left md:text-right">Monitoring ketat terhadap KPI tim, melakukan evaluasi performa kuartalan, dan mengimplementasikan sistem manajemen inventaris baru.</p>
+</div>
+<div class="absolute left-0 md:left-1/2 w-4 h-4 bg-primary border-4 border-background rounded-full -translate-x-1/2 z-10"></div>
+<div class="md:w-1/2 md:pl-12 order-1 md:order-2 mb-4 md:mb-0">
+<h3 class="font-headline-sm text-primary">Project Manager</h3>
+<span class="text-label-md text-secondary font-bold">2017 - 2020</span>
+</div>
+</div>
+<div class="relative mb-12 flex flex-col md:flex-row items-center">
+<div class="md:w-1/2 md:pr-12 md:text-right mb-4 md:mb-0">
+<h3 class="font-headline-sm text-primary">Assistant Manager</h3>
+<span class="text-label-md text-secondary font-bold">2015 - 2017</span>
+</div>
+<div class="absolute left-0 md:left-1/2 w-4 h-4 bg-primary border-4 border-background rounded-full -translate-x-1/2 z-10"></div>
+<div class="md:w-1/2 md:pl-12 pl-10">
+<p class="text-body-md text-on-surface-variant">Mendukung operasional manajerial, koordinasi antar departemen, dan memimpin tim kecil beranggotakan 10 orang.</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<section class="py-section-padding-mobile md:py-section-padding-desktop bg-surface overflow-hidden">
+<div class="max-w-container-max mx-auto px-gutter">
+<div class="text-center mb-16 reveal">
+<h2 class="font-headline-md text-headline-
